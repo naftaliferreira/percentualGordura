@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NutriCalc+</title>
+    <link rel="stylesheet" href="src/css/index.css" />
+    <link rel="stylesheet" href="src/css/sidebar.css" />
+    <style></style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <h2>NutriCalc+</h2>
+      <ul>
+        <li><a href="index.html">Composição Corporal</a></li>
+        <li><a href="src/agua.html">Cálculo de Água</a></li>
+        <li><a href="src/bulking.html">Bulking</a></li>
+        <li><a href="src/cutting.html">Cutting</a></li>
+      </ul>
+    </aside>
+
+    <div class="container">
+      <section class="card">
+        <h1>Calculadora de Composição Corporal</h1>
+        <p class="subtitle">
+          Baseada na fórmula da Marinha dos EUA (US Navy). Unidades em
+          centímetros e kg.
+        </p>
+
+        <div class="grid cols-2">
+          <div class="row">
+            <label for="genero">Gênero</label>
+            <select id="genero">
+              <option value="masculino">Masculino</option>
+              <option value="feminino">Feminino</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="altura">Altura (cm)</label>
+            <input
+              type="number"
+              id="altura"
+              inputmode="decimal"
+              placeholder="ex: 175"
+              min="50"
+              max="260"
+            />
+          </div>
+          <div class="row">
+            <label for="cintura">Cintura (cm)</label>
+            <input
+              type="number"
+              id="cintura"
+              inputmode="decimal"
+              placeholder="ex: 80"
+              min="30"
+              max="200"
+            />
+          </div>
+          <div class="row">
+            <label for="pescoco">Pescoço (cm)</label>
+            <input
+              type="number"
+              id="pescoco"
+              inputmode="decimal"
+              placeholder="ex: 40"
+              min="20"
+              max="80"
+            />
+          </div>
+          <div class="row" id="groupQuadril">
+            <label for="quadril"
+              >Quadril (cm)
+              <span class="muted">(necessário para feminino)</span></label
+            >
+            <input
+              type="number"
+              id="quadril"
+              inputmode="decimal"
+              placeholder="ex: 95"
+              min="30"
+              max="200"
+            />
+          </div>
+          <div class="row">
+            <label for="peso">Peso (kg)</label>
+            <input
+              type="number"
+              id="peso"
+              inputmode="decimal"
+              placeholder="ex: 70"
+              min="20"
+              max="400"
+            />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnCalcular">Calcular</button>
+          <button class="secondary" id="btnLimpar" type="button">Limpar</button>
+        </div>
+
+        <div id="msgErro" class="error" role="alert" aria-live="polite"></div>
+
+        <div class="result" aria-live="polite">
+          <div class="kpi" id="kpiGordura">
+            <div class="label">Percentual de Gordura</div>
+            <div class="value" id="valorGordura">—</div>
+          </div>
+          <div class="kpi" id="kpiMagra">
+            <div class="label">Massa Magra</div>
+            <div class="value" id="valorMagra">—</div>
+          </div>
+          <div class="kpi" id="kpiGorda">
+            <div class="label">Massa Gorda</div>
+            <div class="value" id="valorGorda">—</div>
+          </div>
+        </div>
+
+        <div class="reco" id="boxRecomendacao" hidden>
+          <span>Recomendação:</span>
+          <b id="recomendacaoTexto"></b>
+        </div>
+
+        <p class="note">
+          Dicas de medição: meça a <b>cintura</b> na altura do umbigo, o
+          <b>pescoço</b> logo abaixo da laringe e o <b>quadril</b> no ponto mais
+          largo dos glúteos. Evite roupas volumosas e mantenha a fita paralela
+          ao chão.
+        </p>
+      </section>
+
+      <aside class="card">
+        <h2 style="margin-top: 0">Como funciona</h2>
+        <div class="grid">
+          <p>
+            Para <b>homens</b>, a fórmula usa <i>altura</i>, <i>cintura</i> e
+            <i>pescoço</i>. Para <b>mulheres</b>, também é necessário o
+            <i>quadril</i> para maior precisão.
+          </p>
+          <ul>
+            <li>
+              Se o % de gordura for <b>≤ 10%</b>: <b>Bulking</b> (foco em ganho
+              de massa).
+            </li>
+            <li>
+              Se o % de gordura for <b>≥ 20%</b>: <b>Cutting</b> (foco em perda
+              de gordura).
+            </li>
+            <li>Entre 10% e 20%: manutenção/recomposição conforme objetivo.</li>
+          </ul>
+          <p class="muted">
+            Esta é uma estimativa. Para avaliações clínicas, procure um
+            profissional.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      const el = (id) => document.getElementById(id);
+      const genero = el("genero");
+      const altura = el("altura");
+      const cintura = el("cintura");
+      const pescoco = el("pescoco");
+      const quadril = el("quadril");
+      const peso = el("peso");
+      const msgErro = el("msgErro");
+
+      const kpiGordura = el("kpiGordura");
+      const kpiMagra = el("kpiMagra");
+      const kpiGorda = el("kpiGorda");
+
+      const valorGordura = el("valorGordura");
+      const valorMagra = el("valorMagra");
+      const valorGorda = el("valorGorda");
+      const boxRecomendacao = el("boxRecomendacao");
+      const recomendacaoTexto = el("recomendacaoTexto");
+      const groupQuadril = el("groupQuadril");
+
+      function log10(x) {
+        return Math.log(x) / Math.LN10;
+      }
+
+      function validar() {
+        msgErro.textContent = "";
+        const g = genero.value;
+        const a = parseFloat(altura.value);
+        const c = parseFloat(cintura.value);
+        const p = parseFloat(pescoco.value);
+        const q = parseFloat(quadril.value);
+        const w = parseFloat(peso.value);
+
+        if (
+          !g ||
+          isNaN(a) ||
+          isNaN(c) ||
+          isNaN(p) ||
+          (g === "feminino" && isNaN(q)) ||
+          isNaN(w)
+        ) {
+          return "Preencha todos os campos obrigatórios.";
+        }
+        if (
+          a <= 0 ||
+          c <= 0 ||
+          p <= 0 ||
+          (g === "feminino" && q <= 0) ||
+          w <= 0
+        ) {
+          return "Valores devem ser maiores que zero.";
+        }
+        if (g === "masculino" && c - p <= 0) {
+          return "Para homens, a diferença (cintura - pescoço) deve ser positiva.";
+        }
+        if (g === "feminino" && c + q - p <= 0) {
+          return "Para mulheres, (cintura + quadril - pescoço) deve ser positiva.";
+        }
+        return "";
+      }
+
+      function calcular() {
+        const erro = validar();
+        if (erro) {
+          msgErro.textContent = erro;
+          return;
+        }
+
+        const g = genero.value;
+        const a = parseFloat(altura.value);
+        const c = parseFloat(cintura.value);
+        const p = parseFloat(pescoco.value);
+        const q = parseFloat(quadril.value);
+        const w = parseFloat(peso.value);
+
+        let bf; // body fat %
+        if (g === "masculino") {
+          // % gordura = 495 / (1.0324 - 0.19077*log10(cintura - pescoço) + 0.15456*log10(altura)) - 450
+          bf =
+            495 / (1.0324 - 0.19077 * log10(c - p) + 0.15456 * log10(a)) - 450;
+        } else {
+          // % gordura = 495 / (1.29579 - 0.35004*log10(cintura + quadril - pescoço) + 0.22100*log10(altura)) - 450
+          bf =
+            495 / (1.29579 - 0.35004 * log10(c + q - p) + 0.221 * log10(a)) -
+            450;
+        }
+
+        // Composição
+        const massaGorda = (bf / 100) * w;
+        const massaMagra = w - massaGorda;
+
+        // KPIs
+        const bfFmt = bf.toFixed(2) + "%";
+        const magraFmt = massaMagra.toFixed(2) + " kg";
+        const gordaFmt = massaGorda.toFixed(2) + " kg";
+
+        valorGordura.textContent = bfFmt;
+        valorMagra.textContent = magraFmt;
+        valorGorda.textContent = gordaFmt;
+
+        // Cores por faixa
+        [kpiGordura, kpiMagra, kpiGorda].forEach((k) => {
+          k.classList.remove("ok", "warn", "bad");
+        });
+        if (bf <= 10) {
+          kpiGordura.classList.add("ok");
+        } else if (bf >= 20) {
+          kpiGordura.classList.add("bad");
+        } else {
+          kpiGordura.classList.add("warn");
+        }
+
+        // Recomendação
+        let rec = "Manutenção / recomposição, conforme objetivo.";
+        if (bf <= 10) rec = "Fazer bulking (ganho de massa).";
+        if (bf >= 20) rec = "Fazer cutting (perda de gordura).";
+        recomendacaoTexto.textContent = rec;
+        boxRecomendacao.hidden = false;
+      }
+
+      function limpar() {
+        [altura, cintura, pescoco, quadril, peso].forEach(
+          (i) => (i.value = "")
+        );
+        valorGordura.textContent = "—";
+        valorMagra.textContent = "—";
+        valorGorda.textContent = "—";
+        boxRecomendacao.hidden = true;
+        msgErro.textContent = "";
+        kpiGordura.classList.remove("ok", "warn", "bad");
+      }
+
+      genero.addEventListener("change", () => {
+        const fem = genero.value === "feminino";
+        groupQuadril.style.opacity = fem ? "1" : ".55";
+        groupQuadril.querySelector("input").disabled = !fem;
+        // Limpa o valor do quadril ao mudar para masculino
+        if (!fem) quadril.value = ""; 
+      });
+
+      document
+        .getElementById("btnCalcular")
+        .addEventListener("click", calcular);
+      document.getElementById("btnLimpar").addEventListener("click", limpar);
+
+      // Estado inicial
+      genero.dispatchEvent(new Event("change"));
+    </script>
+  </body>
+</html>

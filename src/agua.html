@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de Consumo de Água</title>
+    <link rel="stylesheet" href="./css/index.css" />
+    <link rel="stylesheet" href="./css/sidebar.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <h2>NutriCalc+</h2>
+      <ul>
+        <li><a href="../index.html">Composição Corporal</a></li>
+        <li><a href="agua.html">Cálculo de Água</a></li>
+        <li><a href="bulking.html">Bulking</a></li>
+        <li><a href="cutting.html">Cutting</a></li>
+      </ul>
+    </aside>
+
+    <div class="container">
+      <section class="card">
+        <h1>Calculadora de Consumo de Água</h1>
+        <p class="subtitle">
+          Baseado no peso corporal. Recomendação: 35ml por kg/dia.
+        </p>
+
+        <div class="grid cols-2">
+          <div class="row">
+            <label for="pesoAgua">Peso (kg)</label>
+            <input
+              type="number"
+              id="pesoAgua"
+              placeholder="ex: 70"
+              min="20"
+              max="400"
+            />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnCalcularAgua">Calcular</button>
+          <button class="secondary" id="btnLimparAgua" type="button">
+            Limpar
+          </button>
+        </div>
+
+        <div class="result">
+          <div class="kpi">
+            <div class="label">Consumo diário recomendado</div>
+            <div class="value" id="valorAgua">—</div>
+          </div>
+        </div>
+
+        <p class="note">
+          Sugestão: aumente a ingestão em dias de treino intenso ou calor.
+        </p>
+      </section>
+
+      <aside class="card">
+        <h2 style="margin-top: 0">Como funciona</h2>
+        <p>
+          A recomendação geral é <b>35ml de água por kg de peso corporal</b>.
+        </p>
+        <p>Exemplo: uma pessoa com 70kg deve consumir ~2,45 litros/dia.</p>
+      </aside>
+    </div>
+
+    <script src="js/agua.js"></script>
+  </body>
+</html>

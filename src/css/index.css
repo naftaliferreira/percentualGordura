@@ -1,0 +1,229 @@
+:root {
+  --bg: #0b1020;
+  --card: #121933;
+  --muted: #8ea0ff;
+  --text: #e9ecff;
+  --accent: #6ea8fe;
+  --ok: #3ddc97;
+  --warn: #ffd166;
+  --bad: #ef476f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+}
+* {
+  box-sizing: border-box;
+}
+
+/* NOVO LAYOUT GRID PARA SIDEBAR E CONTEÚDO PRINCIPAL NO BODY */
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+    Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  background: radial-gradient(
+    1200px 800px at 10% 0%,
+    #111a3b 0%,
+    var(--bg) 50%,
+    #070b18 100%
+  );
+  color: var(--text);
+  min-height: 100svh;
+
+  display: grid;
+  /* Sidebar (240px) | Conteúdo (Restante) */
+  grid-template-columns: 240px 1fr;
+  align-items: start;
+  padding: 0;
+}
+/* O container principal agora é o conteúdo que fica ao lado do sidebar */
+.container {
+  width: 100%;
+  max-width: 1200px; /* Aumentado */
+  /* Padding uniforme para espaçamento do conteúdo */
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  /* Grid interno para conteúdo (1.1fr e 1fr) */
+  grid-template-columns: 1.1fr 1fr;
+  align-items: start;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 900px) {
+  /* Layout para mobile: sidebar fica acima do container */
+  body {
+    grid-template-columns: 1fr; /* Apenas uma coluna */
+    grid-template-rows: auto 1fr; /* Sidebar em cima, conteúdo embaixo */
+    padding: 0;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  }
+  .sidebar h2 {
+    display: block;
+    text-align: left;
+  }
+  .sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sidebar ul li {
+    margin: 0;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .result {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ESTILOS DE COMPONENTES PADRÃO (mantidos) */
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 1rem + 1.6vw, 2rem);
+  letter-spacing: 0.2px;
+}
+p.subtitle {
+  color: #c7cffc;
+  margin: 0 0 14px;
+}
+.grid {
+  display: grid;
+  gap: 14px;
+}
+.grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+label {
+  font-size: 0.94rem;
+  color: #cad3ff;
+  display: block;
+  margin-bottom: 6px;
+}
+.row {
+  display: grid;
+  gap: 6px;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0f1430;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  outline: none;
+}
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(110, 168, 254, 0.15);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+button {
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #2b3a7c, #1f2a59);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+button.secondary {
+  background: #10173b;
+}
+
+.result {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.kpi {
+  background: #0d1331;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
+}
+.kpi .label {
+  font-size: 0.85rem;
+  color: #bfc9ff;
+}
+.kpi .value {
+  font-size: clamp(1.1rem, 0.9rem + 1.2vw, 1.6rem);
+  font-weight: 800;
+}
+.kpi.ok .value {
+  color: var(--ok);
+}
+.kpi.warn .value {
+  color: var(--warn);
+}
+.kpi.bad .value {
+  color: var(--bad);
+}
+
+.reco {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #0d1331;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.reco b {
+  font-weight: 800;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #b7c5ff;
+  margin-top: 8px;
+}
+.error {
+  color: #ff8fa3;
+  font-size: 0.92rem;
+  margin-top: 6px;
+}
